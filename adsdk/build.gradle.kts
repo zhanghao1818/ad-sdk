@@ -6,7 +6,7 @@ group = "com.github.zhanghao1818" // 请将 YourUsername 替换为你的 GitHub 
 version = "1.0.0"
 
 android {
-    namespace = "com.lanyu.adsdk.library"
+    namespace = "com.hzjianyuakeji.read"
     compileSdk {
         version = release(36)
     }

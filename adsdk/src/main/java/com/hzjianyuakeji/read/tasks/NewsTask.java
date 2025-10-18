@@ -1,13 +1,13 @@
-package com.lanyu.adsdk.library.tasks;
+package com.hzjianyuakeji.read.tasks;
 
-import static com.lanyu.adsdk.library.AdSdk.SDK_TAG;
+import static com.hzjianyuakeji.read.AdSdk.SDK_TAG;
 
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
 
-import com.lanyu.adsdk.library.AdSdk;
+import com.hzjianyuakeji.read.AdSdk;
 
 import org.json.JSONObject;
 

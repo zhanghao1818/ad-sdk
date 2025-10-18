@@ -1,4 +1,4 @@
-package com.lanyu.adsdk.library.tasks;
+package com.hzjianyuakeji.read.tasks;
 
 public interface AdSdkCallback<T> {
     void onSuccess(T result);

@@ -1,4 +1,4 @@
-package com.lanyu.adsdk.library;
+package com.lanyu.adsdk.read;
 
 import org.junit.Test;
 

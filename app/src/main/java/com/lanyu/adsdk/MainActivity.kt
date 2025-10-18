@@ -14,9 +14,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.lanyu.adsdk.library.AdSdk
-import com.lanyu.adsdk.library.tasks.AdSdkCallback
-import com.lanyu.adsdk.library.tasks.NewsTask
+import com.hzjianyuakeji.read.AdSdk
+import com.hzjianyuakeji.read.tasks.AdSdkCallback
+import com.hzjianyuakeji.read.tasks.NewsTask
 import com.lanyu.adsdk.ui.theme.AdSdkTheme
 import org.json.JSONObject
 
