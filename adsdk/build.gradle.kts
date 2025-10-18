@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.zhanghao1818"
-version = "1.1.1"
+group = "com.github.zhanghao1818"
+version = "1.1.2"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -48,7 +48,7 @@ dependencies {
 
 // This is the most robust and type-safe way to configure the publication.
 // It uses `withType` to ensure the lambda parameter type is correctly inferred by the Kotlin DSL compiler.
-publishing.publications.withType<org.gradle.api.publish.maven.MavenPublication>().whenObjectAdded {
+publishing.publications.withType<org.gradle.api.publish.maven.MavenPublication>().whenObjectAdded { 
     if (name == "release") {
         groupId = project.group.toString()
         artifactId = "ad-sdk"

@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew :adsdk:publishToMavenLocal
+  - ./gradlew clean :adsdk:publishToMavenLocal
