@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.github.zhanghao1818"
-version = "1.0.3"
+group = "com.hzjianyuakeji"
+version = "1.0.4"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -52,7 +52,7 @@ publishing.publications.whenObjectAdded {
     if (name == "release") {
         this as MavenPublication
         groupId = project.group.toString()
-        artifactId = "adsdk"
+        artifactId = "read"
         version = project.version.toString()
     }
 }
