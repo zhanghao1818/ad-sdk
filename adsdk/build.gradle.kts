@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.hzjianyuakeji"
-version = "1.1.0"
+group = "com.zhanghao1818"
+version = "1.1.1"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -51,7 +51,7 @@ dependencies {
 publishing.publications.withType<org.gradle.api.publish.maven.MavenPublication>().whenObjectAdded {
     if (name == "release") {
         groupId = project.group.toString()
-        artifactId = "read"
+        artifactId = "ad-sdk"
         version = project.version.toString()
 
         from(components.getByName("release"))
