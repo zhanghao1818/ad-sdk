@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew clean :adsdk:publishToMavenLocal
+  - ./gradlew clean :adsdk:publishToMavenLocal --rerun-tasks

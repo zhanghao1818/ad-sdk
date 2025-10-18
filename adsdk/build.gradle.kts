@@ -1,10 +1,7 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("com.android.library")
     `maven-publish`
 }
-
-group = "com.github.zhanghao1818"
-version = "1.1.2"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -46,14 +43,20 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 }
 
-// This is the most robust and type-safe way to configure the publication.
-// It uses `withType` to ensure the lambda parameter type is correctly inferred by the Kotlin DSL compiler.
-publishing.publications.withType<org.gradle.api.publish.maven.MavenPublication>().whenObjectAdded { 
-    if (name == "release") {
-        groupId = project.group.toString()
-        artifactId = "ad-sdk"
-        version = project.version.toString()
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                groupId = "com.github.zhanghao1818"
+                artifactId = "adsdk"
+                version = "1.1.3"
 
-        from(components.getByName("release"))
+                // 从 AGP 自动生成的 component 发布
+                afterEvaluate {
+                    from(components["release"])
+                }
+
+            }
+        }
     }
 }
