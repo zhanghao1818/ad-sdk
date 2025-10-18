@@ -1,0 +1,19 @@
+# Folders and files recommended to be ignored by Android Studio
+
+# User-specific files & folders
+.idea/
+.gradle/
+local.properties
+
+# Build output
+build/
+
+# Generated files
+*.apk
+*.aab
+*.ap_
+*.aar
+
+# Other
+.DS_Store
+capture.pcap
