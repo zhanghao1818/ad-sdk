@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.library)
-    id("maven-publish")
 }
 
 group = "com.github.zhanghao1818" // 请将 YourUsername 替换为你的 GitHub 用户名
@@ -32,12 +31,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
 }
 
 dependencies {
@@ -46,18 +39,4 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("release") {
-            groupId = project.group.toString()
-            artifactId = "adsdk"
-            version = project.version.toString()
-
-            afterEvaluate {
-                from(components["release"])
-            }
-        }
-    }
 }
