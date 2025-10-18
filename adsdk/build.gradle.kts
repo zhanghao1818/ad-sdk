@@ -12,7 +12,6 @@ android {
 
     defaultConfig {
         minSdk = 24
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -30,6 +29,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
 }
 
 dependencies {
@@ -40,16 +45,14 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 }
 
-// Explicitly define the publication for JitPack's environment
-afterEvaluate {
-    publishing {
-        publications {
-            create<MavenPublication>("release") {
-                from(components["release"])
-                groupId = project.group.toString()
-                artifactId = "adsdk"
-                version = project.version.toString()
-            }
-        }
+// This is the most robust way to configure the publication.
+// It sets up a listener that triggers *as soon as* any publication is added,
+// completely avoiding the timing (race condition) issues of afterEvaluate.
+publishing.publications.whenObjectAdded {
+    if (name == "release") {
+        this as MavenPublication
+        groupId = project.group.toString()
+        artifactId = "adsdk"
+        version = project.version.toString()
     }
 }
