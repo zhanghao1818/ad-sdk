@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.hzjianyuakeji"
-version = "1.0.4"
+version = "1.1.0"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -12,6 +12,7 @@ android {
 
     defaultConfig {
         minSdk = 24
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -45,14 +46,14 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
 }
 
-// This is the most robust way to configure the publication.
-// It sets up a listener that triggers *as soon as* any publication is added,
-// completely avoiding the timing (race condition) issues of afterEvaluate.
-publishing.publications.whenObjectAdded {
+// This is the most robust and type-safe way to configure the publication.
+// It uses `withType` to ensure the lambda parameter type is correctly inferred by the Kotlin DSL compiler.
+publishing.publications.withType<org.gradle.api.publish.maven.MavenPublication>().whenObjectAdded {
     if (name == "release") {
-        this as MavenPublication
         groupId = project.group.toString()
         artifactId = "read"
         version = project.version.toString()
+
+        from(components.getByName("release"))
     }
 }
