@@ -3,8 +3,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.github.zhanghao1818" // 请将 YourUsername 替换为你的 GitHub 用户名
-version = "1.0.0"
+group = "com.github.zhanghao1818"
+version = "1.0.3"
 
 android {
     namespace = "com.hzjianyuakeji.read"
@@ -30,9 +30,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-    publishing {
-        singleVariant("release")
-    }
 }
 
 dependencies {
@@ -41,4 +38,18 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+}
+
+// Explicitly define the publication for JitPack's environment
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = project.group.toString()
+                artifactId = "adsdk"
+                version = project.version.toString()
+            }
+        }
+    }
 }
