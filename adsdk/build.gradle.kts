@@ -3,6 +3,9 @@ plugins {
     id("maven-publish")
 }
 
+group = "com.github.zhanghao1818" // 请将 YourUsername 替换为你的 GitHub 用户名
+version = "1.0.0"
+
 android {
     namespace = "com.lanyu.adsdk.library"
     compileSdk {
@@ -43,4 +46,18 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("release") {
+            groupId = project.group.toString()
+            artifactId = "adsdk"
+            version = project.version.toString()
+
+            afterEvaluate {
+                from(components["release"])
+            }
+        }
+    }
 }
